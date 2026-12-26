@@ -1,0 +1,17 @@
+build: npm run build
+start: node server/index.js
+port: 3000
+health: /healthz
+migrate: npm run migrate
+services:
+  - name: payments
+    env: PAYMENTS_URL
+scenario:
+  - name: buy two tickets
+    request:
+      method: POST
+      path: /api/orders
+      json: { id: demo-1, event: paper-lanterns, seats: [C4, C5], name: Ada Lovelace, email: ada@example.com }
+    retry_on_timeout: true
+  - name: view the tickets
+    request: { method: GET, path: /api/orders/demo-1 }
